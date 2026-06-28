@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #4F46E5;
+  --secondary: #7C3AED;
+  --accent: #06B6D4;
+  --bg-gradient: radial-gradient(circle at 0% 0%, #f8fafc 0%, #e2e8f0 100%);
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Optional Dark Mode variables, respecting standard Tailwind/class toggles */
+.dark-theme {
+  --primary: #818cf8;
+  --secondary: #a78bfa;
+  --accent: #22d3ee;
+  --bg-gradient: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 100%);
+  --glass: rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(79, 70, 229, 0.25);
+  box-shadow: 0 20px 35px -5px rgba(79, 70, 229, 0.08);
+  transform: translateY(-2px);
+}
+
+.dark-theme .glass-panel-hover:hover {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(129, 140, 248, 0.25);
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Light mode defaults (when .dark-theme is NOT present) */
+body:not(.dark-theme) {
+  color: #0f172a;
+}
+body:not(.dark-theme) h2,
+body:not(.dark-theme) h3,
+body:not(.dark-theme) h4,
+body:not(.dark-theme) h5,
+body:not(.dark-theme) h6,
+body:not(.dark-theme) .text-white {
+  color: #0f172a !important;
+}
+
+body:not(.dark-theme) p,
+body:not(.dark-theme) span,
+body:not(.dark-theme) li,
+body:not(.dark-theme) .text-slate-300,
+body:not(.dark-theme) .text-slate-400 {
+  color: #334155 !important;
+}
+
+body:not(.dark-theme) .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Panel Background Overrides in Light Mode */
+body:not(.dark-theme) .bg-white\/5,
+body:not(.dark-theme) .bg-slate-900\/30,
+body:not(.dark-theme) .bg-slate-900\/40,
+body:not(.dark-theme) .bg-slate-950\/20,
+body:not(.dark-theme) .bg-slate-950\/30,
+body:not(.dark-theme) .bg-slate-950\/40,
+body:not(.dark-theme) .bg-slate-950\/50,
+body:not(.dark-theme) .bg-slate-950\/80 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(8px);
+}
+
+body:not(.dark-theme) .border-white\/5,
+body:not(.dark-theme) .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.dark-theme) input,
+body:not(.dark-theme) textarea,
+body:not(.dark-theme) select {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body:not(.dark-theme) input::placeholder,
+body:not(.dark-theme) textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+body:not(.dark-theme) pre {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+/* 3D Flashcard Flip utilities */
+.perspective {
+  perspective: 1000px;
+}
+.transform-style {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Wave height voice animation */
+@keyframes wave-height {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1.2); }
+}
+.animate-wave-height {
+  animation: wave-height 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

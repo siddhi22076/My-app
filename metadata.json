@@ -1,0 +1,11 @@
+{
+  "name": "FluentAI",
+  "description": "A premium, modern AI English Speaking Coach with bilingual support, natural grammar corrections, custom flashcards, personalized 7-day speaking plans, and accent repeat metrics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
